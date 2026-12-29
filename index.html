@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Javeria | Resume Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #7c3aed;
+            --secondary: #ec4899;
+            --bg: #f8f7ff;
+            --card: #ffffff;
+            --text: #1f1835;
+            --muted: #625c70;
+            --border: #e5ddf5;
+        }
+
+        body.dark {
+            --bg: #14111f;
+            --card: #211c30;
+            --text: #ffffff;
+            --muted: #c4bdd3;
+            --border: #3d3451;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Navigation */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        #themeBtn {
+            border: none;
+            border-radius: 20px;
+            padding: 9px 16px;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 70px;
+            padding: 60px 8%;
+            background: linear-gradient(
+                135deg,
+                rgba(124, 58, 237, 0.15),
+                rgba(236, 72, 153, 0.10)
+            );
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .welcome {
+            color: var(--primary);
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 6vw, 76px);
+            line-height: 1.2;
+            margin: 12px 0;
+        }
+
+        .highlight {
+            background: linear-gradient(
+                90deg, #7c3aed, #ec4899
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .typing {
+            font-size: 25px;
+            color: var(--primary);
+            font-weight: 600;
+            min-height: 42px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 18px;
+            margin: 18px 0;
+        }
+
+        .profile-circle {
+            width: 270px;
+            height: 270px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: linear-gradient(
+                135deg, #7c3aed, #ec4899
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 110px;
+            font-weight: bold;
+            border: 8px solid var(--card);
+            box-shadow: 0 15px 40px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(
+                90deg, #7c3aed, #ec4899
+            );
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 8px 8px 0 0;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+        }
+
+        /* General Sections */
+
+        section {
+            scroll-margin-top: 100px;
+        }
+
+        .section {
+            max-width: 1200px;
+            margin: auto;
+            padding: 65px 6%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 35px;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 65px;
+            height: 4px;
+            background: linear-gradient(
+                90deg, #7c3aed, #ec4899
+            );
+            margin: 10px auto;
+            border-radius: 10px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 23px;
+        }
+
+        .card p {
+            color: var(--muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(250px, 1fr)
+            );
+            gap: 22px;
+        }
+
+        /* About */
+
+        .about-card {
+            text-align: center;
+            font-size: 18px;
+        }
+
+        /* Education */
+
+        .year {
+            display: inline-block;
+            background: rgba(124, 58, 237, 0.12);
+            color: var(--primary);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        /* Skills */
+
+        .skill {
+            margin-bottom: 20px;
+        }
+
+        .skill:last-child {
+            margin-bottom: 0;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .progress {
+            width: 100%;
+            height: 12px;
+            border-radius: 20px;
+            background: var(--border);
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(
+                90deg, #7c3aed, #ec4899
+            );
+        }
+
+        /* Projects */
+
+        .project-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            padding: 5px 12px;
+            background: rgba(124, 58, 237, 0.12);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        /* Footer */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #25133e;
+            color: white;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 768px) {
+            nav {
+                justify-content: center;
+            }
+
+            .nav-links {
+                justify-content: center;
+                gap: 12px;
+                font-size: 14px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 25px;
+                min-height: auto;
+                padding: 45px 5%;
+            }
+
+            .profile-circle {
+                width: 170px;
+                height: 170px;
+                font-size: 70px;
+            }
+
+            .section {
+                padding: 40px 5%;
+            }
+
+            .section-title {
+                font-size: 29px;
+            }
+        }
+
+        /* Print CV */
+
+        @media print {
+            header, .btn, #themeBtn {
+                display: none !important;
+            }
+
+            body {
+                background: white !important;
+                color: black !important;
+            }
+
+            .hero {
+                min-height: auto;
+                padding: 20px;
+                background: white;
+            }
+
+            .profile-circle {
+                width: 100px;
+                height: 100px;
+                font-size: 45px;
+            }
+
+            .section {
+                padding: 15px;
+            }
+
+            .card {
+                box-shadow: none;
+                break-inside: avoid;
+                background: white;
+            }
+
+            p, h1, h2, h3, .typing {
+                color: black !important;
+            }
+
+            footer {
+                background: white;
+                color: black;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <div class="logo">Javeria.</div>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+
+                <button id="themeBtn">Dark Mode</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <div class="welcome">Welcome to My Portfolio</div>
+
+            <h1>Hi, I'm <span class="highlight">Javeria</span></h1>
+
+            <div class="typing" id="typing"></div>
+
+            <p>
+                IT Management graduate and passionate web
+                development student with an interest in
+                creative, responsive and user-friendly websites.
+                Looking for remote work opportunities.
+            </p>
+
+            <a href="#about" class="btn">Explore Portfolio</a>
+
+            <button class="btn" onclick="window.print()">
+                Download CV
+            </button>
+        </div>
+
+        <div class="profile-circle">J</div>
+
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+
+        <h2 class="section-title">About Me</h2>
+
+        <div class="card about-card">
+            <p>
+                I am Javeria, an enthusiastic IT Management
+                graduate currently learning Web Development.
+                I have a strong interest in HTML, CSS,
+                JavaScript and modern website design.
+                I am a quick learner, creative thinker and
+                dedicated individual seeking remote
+                opportunities to improve my professional skills.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- Education Section -->
+    <section class="section" id="education">
+
+        <h2 class="section-title">Education</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <span class="year">Completed</span>
+                <h3>BS IT Management</h3>
+                <p>Information Technology Management</p>
+                <p>
+                    Studied IT systems, business management,
+                    technology and project management.
+                </p>
+            </div>
+
+            <div class="card">
+                <span class="year">In Progress</span>
+                <h3>Web Development Course</h3>
+                <p>Front-End Web Development</p>
+                <p>
+                    Learning HTML, CSS, JavaScript,
+                    responsive design and website development.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+
+        <h2 class="section-title">My Skills</h2>
+
+        <div class="card">
+
+            <div class="skill">
+                <div class="skill-name">
+                    <span>HTML</span>
+                    <span>90%</span>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar"
+                         style="width:90%"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <div class="skill-name">
+                    <span>CSS</span>
+                    <span>85%</span>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar"
+                         style="width:85%"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <div class="skill-name">
+                    <span>JavaScript</span>
+                    <span>70%</span>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar"
+                         style="width:70%"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <div class="skill-name">
+                    <span>Responsive Web Design</span>
+                    <span>80%</span>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar"
+                         style="width:80%"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <div class="skill-name">
+                    <span>IT Management</span>
+                    <span>85%</span>
+                </div>
+                <div class="progress">
+                    <div class="progress-bar"
+                         style="width:85%"></div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+
+        <h2 class="section-title">My Projects</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <div class="project-icon">💻</div>
+                <h3>Personal Resume</h3>
+                <p>
+                    A modern and responsive personal
+                    resume portfolio website.
+                </p>
+                <div class="tags">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="project-icon">🌐</div>
+                <h3>Landing Page</h3>
+                <p>
+                    A creative landing page with
+                    modern styling and interactive elements.
+                </p>
+                <div class="tags">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="project-icon">🧮</div>
+                <h3>Calculator</h3>
+                <p>
+                    A functional calculator designed
+                    using JavaScript.
+                </p>
+                <div class="tags">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Javeria | Resume Portfolio</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+
+        // Dark and Light Mode
+
+        const themeBtn = document.getElementById("themeBtn");
+
+        themeBtn.addEventListener("click", function() {
+
+            document.body.classList.toggle("dark");
+
+            if (document.body.classList.contains("dark")) {
+                themeBtn.textContent = "Light Mode";
+            } else {
+                themeBtn.textContent = "Dark Mode";
+            }
+
+        });
+
+        // Typing Animation
+
+        const roles = [
+            "Web Developer",
+            "IT Management Graduate",
+            "Front-End Developer",
+            "Remote Work Seeker"
+        ];
+
+        const typing = document.getElementById("typing");
+
+        let roleIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+
+        function typeEffect() {
+
+            const currentRole = roles[roleIndex];
+
+            if (!deleting) {
+
+                charIndex++;
+                typing.textContent =
+                    currentRole.substring(0, charIndex);
+
+                if (charIndex === currentRole.length) {
+                    deleting = true;
+                    setTimeout(typeEffect, 1500);
+                    return;
+                }
+
+            } else {
+
+                charIndex--;
+                typing.textContent =
+                    currentRole.substring(0, charIndex);
+
+                if (charIndex === 0) {
+                    deleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                }
+
+            }
+
+            setTimeout(typeEffect, deleting ? 50 : 100);
+
+        }
+
+        typeEffect();
+
+    </script>
+
+</body>
+</html>
